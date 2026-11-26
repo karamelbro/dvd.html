@@ -1,0 +1,74 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8">
+  <title>DVD Logo</title>
+  <style>
+    body {
+      background-color: black;
+      margin: 0;
+      overflow: hidden;
+      font-family: Arial, sans-serif;
+    }
+
+    #monLogoDvd {
+      position: absolute;
+      padding: 8px 15px;
+      background-color: #ff0055;
+      color: white;
+      font-weight: bold;
+      font-style: italic;
+      font-size: 20px;
+      user-select: none;
+    }
+  </style>
+</head>
+<body>
+
+  <div id="monLogoDvd">DVD</div>
+
+  <script>
+    const dvd = document.getElementById('monLogoDvd');
+
+    let posX = 50;
+    let posY = 50;
+
+    let vitesseX = 3;
+    let vitesseY = 3;
+
+    const mesCouleurs = ['#ff0055', '#00f0ff', '#00ff66', '#ffcc00', '#aa00ff'];
+    let numCouleur = 0;
+
+    function bougerLogo() {
+      posX = posX + vitesseX;
+      posY = posY + vitesseY;
+
+      if (posX + dvd.offsetWidth >= window.innerWidth || posX <= 0) {
+        vitesseX = -vitesseX;
+        changerLaCouleur();
+      }
+
+      if (posY + dvd.offsetHeight >= window.innerHeight || posY <= 0) {
+        vitesseY = -vitesseY;
+        changerLaCouleur();
+      }
+
+      dvd.style.left = posX + 'px';
+      dvd.style.top = posY + 'px';
+
+      requestAnimationFrame(bougerLogo);
+    }
+
+    function changerLaCouleur() {
+      numCouleur = numCouleur + 1;
+      if (numCouleur >= mesCouleurs.length) {
+        numCouleur = 0;
+      }
+      dvd.style.backgroundColor = mesCouleurs[numCouleur];
+    }
+
+    bougerLogo();
+  </script>
+
+</body>
+</html>
